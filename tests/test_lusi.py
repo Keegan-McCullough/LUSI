@@ -1,6 +1,11 @@
 import unittest
 
-from lusi import Meal, generate_shopping_plan
+from lusi import (
+    Meal,
+    create_grocery_store_catalog,
+    filter_stores_by_user_preferences,
+    generate_shopping_plan,
+)
 
 
 class ShoppingPlanTests(unittest.TestCase):
@@ -70,6 +75,17 @@ class ShoppingPlanTests(unittest.TestCase):
 
         tomato_item = next(item for item in plan.items if item.name == "chips")
         self.assertEqual(tomato_item.store, "StoreB")
+
+
+class GroceryStoreCatalogTests(unittest.TestCase):
+    def test_create_catalog_removes_blanks_and_duplicates(self):
+        stores = create_grocery_store_catalog(["StoreA", " ", "StoreB", "storea"])
+        self.assertEqual([store.name for store in stores], ["StoreA", "StoreB"])
+
+    def test_filter_catalog_by_desired_stores(self):
+        stores = create_grocery_store_catalog(["StoreA", "StoreB", "StoreC"])
+        filtered = filter_stores_by_user_preferences(stores, ["storec", "StoreA"])
+        self.assertEqual([store.name for store in filtered], ["StoreA", "StoreC"])
 
 
 if __name__ == "__main__":

@@ -37,7 +37,44 @@ class ShoppingPlan:
         return round(self.weekly_budget - self.total_cost, 2)
 
 
+@dataclass(frozen=True)
+class GroceryStore:
+    name: str
+    location: str = ""
+    tags: Tuple[str, ...] = ()
+
+
 PREFERRED_STORE_PENALTY_STEP = 0.05
+
+
+def create_grocery_store_catalog(store_names: Sequence[str]) -> Tuple[GroceryStore, ...]:
+    """Create a normalized grocery store catalog from store names."""
+    seen_names: set[str] = set()
+    stores: List[GroceryStore] = []
+
+    for store_name in store_names:
+        normalized_name = store_name.strip()
+        if not normalized_name:
+            continue
+        canonical_name = normalized_name.lower()
+        if canonical_name in seen_names:
+            continue
+        seen_names.add(canonical_name)
+        stores.append(GroceryStore(name=normalized_name))
+
+    return tuple(stores)
+
+
+def filter_stores_by_user_preferences(
+    stores: Sequence[GroceryStore],
+    desired_store_names: Sequence[str],
+) -> Tuple[GroceryStore, ...]:
+    """Filter stores to only user-desired stores, preserving source order."""
+    if not desired_store_names:
+        return tuple(stores)
+
+    desired = {name.strip().lower() for name in desired_store_names if name.strip()}
+    return tuple(store for store in stores if store.name.lower() in desired)
 
 
 def generate_shopping_plan(

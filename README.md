@@ -9,6 +9,11 @@ shopping assistant that helps users stay within weekly budget while balancing:
 
 ## What is implemented
 
+`lusi.py` includes a base grocery store model with:
+
+- `create_grocery_store_catalog(store_names)` to create a clean store list
+- `filter_stores_by_user_preferences(stores, desired_store_names)` to return only user-desired stores
+
 `lusi.py` includes a budget-aware planner (`generate_shopping_plan`) that:
 
 1. Prioritizes favorite meals
